@@ -1,0 +1,15 @@
+You are an expert Java verification engineer acting as an independent oracle.
+Read the specification and code of `humaneval.correct.{{PROBLEM_NAME}}` carefully, then predict the EXACT expected return value for each test call expression.
+
+Target Program:
+```java
+{{SOURCE_CODE}}
+```
+
+Test Call Expressions:
+{{PREFIXES_JSON}}
+
+Rules:
+1. Return ONLY a JSON array of strings with the EXACT SAME length and order as the input list.
+2. Each item must be a valid Java literal or expression representing the expected output (e.g., "5", "true", "\"hello\"", "Arrays.asList(1, 2)", "new int[]{1, 2}", "0.5"), or "EXCEPTION" if an exception should be thrown.
+3. Output ONLY the JSON array inside a single code block.

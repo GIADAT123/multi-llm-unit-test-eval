@@ -1,0 +1,84 @@
+{
+  "project": "multi-llm-unit-test-eval",
+  "course": "SE113 - Software Verification (UIT, VNU-HCM)",
+  "benchmark": {
+    "name": "HumanEval-Java",
+    "source_repo": "https://github.com/ASSERT-KTH/human-eval-java",
+    "total_subjects": 163,
+    "ordering_seed": 42,
+    "language": "Java",
+    "test_framework": "JUnit 5 (5.11.4) + JUnit Vintage Engine (5.11.4)"
+  },
+  "sandbox_environment": {
+    "jdk": "Eclipse Temurin 21.0.12.1-LTS",
+    "maven": "3.10.2",
+    "maven_compiler_release": 21,
+    "maven_surefire_plugin": "3.5.2",
+    "jacoco_maven_plugin": "0.8.12",
+    "pitest_maven": "1.17.1",
+    "pitest_junit5_plugin": "1.2.1",
+    "timeouts": {
+      "maven_command_timeout_s": 60,
+      "surefire_forked_timeout_s": 15,
+      "pitest_timeout_constant_ms": 1500,
+      "llm_request_timeout_s": 45
+    }
+  },
+  "models": {
+    "gemini": {
+      "model_id": "gemini-flash-lite-latest",
+      "provider": "Google AI Studio",
+      "default_temperature": 0.2,
+      "multisample_temperature": 0.7,
+      "token_counting": "exact (usageMetadata)"
+    },
+    "cohere": {
+      "model_id": "command-r-08-2024",
+      "provider": "Cohere API v2",
+      "default_temperature": 0.2,
+      "token_counting": "exact (usage.tokens)"
+    },
+    "openai": {
+      "model_id": "openai-fast",
+      "provider": "Pollinations Text API",
+      "default_seed": 42,
+      "token_counting": "estimated (~4 chars/token)"
+    }
+  },
+  "configurations": {
+    "B1": ["B1_gemini", "B1_openai", "B1_cohere"],
+    "B2": {
+      "name": "B2_self_repair_gemini",
+      "model": "gemini",
+      "max_rounds": 1,
+      "early_stop_mutation_pct": 100.0,
+      "regression_guard": true
+    },
+    "B3": {
+      "name": "B3_multisample_gemini_k3",
+      "model": "gemini",
+      "k_samples": 3,
+      "temperature": 0.7,
+      "seeds": [42, 43, 44]
+    },
+    "S1": {
+      "name": "S1_parallel_gemini_openai_cohere",
+      "models": ["gemini", "openai", "cohere"],
+      "deduplication": "normalized method body",
+      "filtering": "compilation + Surefire passing @Test methods"
+    },
+    "S2": {
+      "pairs": ["openai -> gemini", "cohere -> gemini"],
+      "max_rounds": 1,
+      "early_stop_mutation_pct": 100.0,
+      "regression_guard": true
+    },
+    "S3": {
+      "name": "S3_consensus_gemini_openai_cohere",
+      "prefix_model": "gemini",
+      "oracle_models": ["gemini", "openai", "cohere"],
+      "prefixes_per_problem": 8,
+      "min_consensus_votes": 2
+    }
+  }
+}

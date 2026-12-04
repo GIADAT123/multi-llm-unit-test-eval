@@ -1,0 +1,80 @@
+package humaneval;
+
+import humaneval.correct.NUMERICAL_LETTER_GRADE;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class NUMERICAL_LETTER_GRADETest {
+
+    @Test
+    void gradesExampleAndTypicalValues() {
+        double[] grades = {4.0, 3.0, 1.7, 2.0, 3.5};
+
+        assertArrayEquals(
+                new String[]{"A+", "B", "C-", "C", "A-"},
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(grades)
+        );
+    }
+
+    @Test
+    void gradesValuesAcrossAllCategories() {
+        double[] grades = {3.9, 3.5, 3.2, 2.9, 2.5, 2.1, 1.9, 1.5, 1.1, 0.9, 0.5, 0.0};
+
+        assertArrayEquals(
+                new String[]{"A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "E"},
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(grades)
+        );
+    }
+
+    @Test
+    void exactThresholdsUseTheNextLowerGrade() {
+        double[] grades = {3.7, 3.3, 3.0, 2.7, 2.3, 2.0, 1.7, 1.3, 1.0, 0.7};
+
+        assertArrayEquals(
+                new String[]{"A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-"},
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(grades)
+        );
+    }
+
+    @Test
+    void valuesImmediatelyAboveThresholdsAdvanceToHigherGrade() {
+        double[] grades = {
+                Math.nextUp(3.7), Math.nextUp(3.3), Math.nextUp(3.0),
+                Math.nextUp(2.7), Math.nextUp(2.3), Math.nextUp(2.0),
+                Math.nextUp(1.7), Math.nextUp(1.3), Math.nextUp(1.0),
+                Math.nextUp(0.7), Math.nextUp(0.0)
+        };
+
+        assertArrayEquals(
+                new String[]{"A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-"},
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(grades)
+        );
+    }
+
+    @Test
+    void handlesZeroNegativeAndOutOfRangeValues() {
+        double[] grades = {-4.0, -0.1, 0.0, 4.0, 4.1};
+
+        assertArrayEquals(
+                new String[]{"E", "E", "E", "A+", "A"},
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(grades)
+        );
+    }
+
+    @Test
+    void handlesEmptyArray() {
+        assertArrayEquals(
+                new String[0],
+                NUMERICAL_LETTER_GRADE.numerical_letter_grade(new double[0])
+        );
+    }
+
+    @Test
+    void nullInputThrowsNullPointerException() {
+        assertThrows(
+                NullPointerException.class,
+                () -> NUMERICAL_LETTER_GRADE.numerical_letter_grade(null)
+        );
+    }
+}

@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Empirical Evaluation Results Across All Configurations on HumanEval-Java ($N=163$ Subjects)}
+\label{tab:results_matrix}
+\begin{tabularx}{\textwidth}{@{}l *{8}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Configuration} & \textbf{Compile (\%)} & \textbf{Pass (\%)} & \textbf{Line (\%)} & \textbf{Branch (\%)} & \textbf{Mutation (\%)} & \textbf{Bug Det.\ (\%)} & \textbf{Avg Tokens} & \textbf{Latency (s)} \\
+\midrule
+B1 (Cohere) & 92.02 & 14.72 & 12.43 & 13.23 & 14.08 & 13.50 & 1064 & 28.83 \\
+B1 (OpenAI) & 98.77 & 43.56 & 37.01 & 42.35 & 41.70 & 42.94 & 848 & 33.45 \\
+B1 (Gemini) & 96.32 & 81.60 & 69.98 & 79.88 & 78.54 & 80.37 & 1076 & 31.09 \\
+B2 (Self-Repair) & 100.00 & 93.87 & 80.51 & 92.76 & 90.36 & 92.02 & 1986 & 44.48 \\
+B3 (Multi-Sample) & 97.55 & 95.71 & 82.03 & 94.33 & 91.68 & 95.71 & 3211 & 52.07 \\
+S1 (Parallel-Merge) & 92.64 & 90.80 & 78.09 & 88.79 & 86.65 & 90.18 & 2988 & 133.63 \\
+S2 (Cohere$\rightarrow$Gemini) & 99.39 & 68.71 & 59.17 & 67.97 & 65.78 & 68.10 & 2965 & 53.30 \\
+S2 (OpenAI$\rightarrow$Gemini) & 100.00 & 83.44 & 71.47 & 82.39 & 79.52 & 82.82 & 2387 & 53.82 \\
+S3 (Consensus) & 79.14 & 66.87 & 56.26 & 63.04 & 62.76 & 66.26 & 2811 & 46.26 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

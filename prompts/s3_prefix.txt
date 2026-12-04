@@ -1,0 +1,16 @@
+You are an expert Java software testing engineer.
+Given the Java class `humaneval.correct.{{PROBLEM_NAME}}` below, generate 8 diverse test input call expressions (Test Prefixes ONLY, NO assertions).
+Cover normal inputs, boundary values, zero/empty/negative cases, and tricky edge cases based on the specification.
+
+```java
+{{SOURCE_CODE}}
+```
+
+Output ONLY a valid JSON array of Java method-call strings (each must be a valid Java expression calling `{{PROBLEM_NAME}}.<method>(...)`).
+Example format:
+```json
+[
+  "{{PROBLEM_NAME}}.add(2, 3)",
+  "{{PROBLEM_NAME}}.add(-1, 1)"
+]
+```

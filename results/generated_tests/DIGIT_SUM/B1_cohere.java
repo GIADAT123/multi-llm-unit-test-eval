@@ -1,0 +1,20 @@
+package humaneval;
+
+import humaneval.correct.DIGIT_SUM;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DIGIT_SUMTest {
+
+    @Test
+    public void testDigitSum() {
+        assertEquals(0, DIGIT_SUM.digit_sum(""), "Empty string should return 0");
+        assertEquals(131, DIGIT_SUM.digit_sum("abAB"), "Mixed case string should return sum of upper case ASCII codes");
+        assertEquals(67, DIGIT_SUM.digit_sum("abcCd"), "String with upper and lower case should return sum of upper case only");
+        assertEquals(69, DIGIT_SUM.digit_sum("helloE"), "String with one upper case character should return its ASCII code");
+        assertEquals(131, DIGIT_SUM.digit_sum("woArBld"), "String with multiple upper case characters should return their sum");
+        assertEquals(153, DIGIT_SUM.digit_sum("aAaaaXa"), "String with repeated upper case characters should return their sum");
+        assertEquals(0, DIGIT_SUM.digit_sum(null), "Null input should return 0");
+        assertEquals(0, DIGIT_SUM.digit_sum(""), "Empty string should return 0");
+    }
+}

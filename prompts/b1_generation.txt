@@ -1,0 +1,13 @@
+You are an expert Java software testing engineer.
+Write a complete, compilable JUnit 5 test class for the following Java program in package `humaneval.correct`:
+
+```java
+{{SOURCE_CODE}}
+```
+
+Strict Requirements:
+1. Place the test class in `package humaneval;` and import `humaneval.correct.{{PROBLEM_NAME}};`.
+2. Name the public test class exactly `{{PROBLEM_NAME}}Test`.
+3. Use JUnit 5 (`org.junit.jupiter.api.Test`, `static org.junit.jupiter.api.Assertions.*`).
+4. Cover normal cases, boundary values, edge cases, empty/null inputs (if applicable), and negative numbers based strictly on the specification in the comments.
+5. Output ONLY Java code inside one ```java ... ``` block.

@@ -1,0 +1,10 @@
+config,label,N,compile_pct,pass_pct,line_pct,branch_pct,mutation_pct,bug_detect_pct,mut_on_pass_pct,avg_tokens,median_tokens,avg_latency_s
+B1_cohere,B1 (Cohere),163,92.02,14.72,12.43,13.23,14.08,13.5,95.64,1064.1,1017.0,28.83
+B1_openai,B1 (OpenAI),163,98.77,43.56,37.01,42.35,41.7,42.94,95.73,847.8,809.0,33.45
+B1_gemini,B1 (Gemini),163,96.32,81.6,69.98,79.88,78.54,80.37,96.26,1076.4,1064.0,31.09
+B2_self_repair_gemini,B2 (Self-Repair),163,100.0,93.87,80.51,92.76,90.36,92.02,96.27,1986.1,1343.0,44.48
+B3_multisample_gemini_k3,B3 (Multi-Sample),163,97.55,95.71,82.03,94.33,91.68,95.71,95.79,3211.4,3148.0,52.07
+S1_parallel_gemini_openai_cohere,S1 (Parallel-Merge),163,92.64,90.8,78.09,88.79,86.65,90.18,95.43,2988.3,2913.0,133.63
+S2_cohere_to_gemini,S2 (Cohere->Gemini),163,99.39,68.71,59.17,67.97,65.78,68.1,95.73,2964.6,2905.0,53.3
+S2_openai_to_gemini,S2 (OpenAI->Gemini),163,100.0,83.44,71.47,82.39,79.52,82.82,95.31,2387.4,2701.0,53.82
+S3_consensus_gemini_openai_cohere,S3 (Consensus),163,79.14,66.87,56.26,63.04,62.76,66.26,93.85,2810.7,2754.0,46.26
