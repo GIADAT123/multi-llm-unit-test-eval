@@ -1,0 +1,26 @@
+# Bao mat API Keys (TUYET DOI KHONG DAY LEN GITHUB)
+.env
+*.key
+secrets.json
+
+# Rac bien dich Java / Maven / JaCoCo / PIT
+target/
+*.class
+*.jar
+*.war
+.classpath
+.project
+.settings/
+
+# Rac Python & Moi truong ao
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
